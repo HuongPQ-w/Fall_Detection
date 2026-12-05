@@ -2,7 +2,7 @@
 
 Ứng dụng web chạy cục bộ để giám sát hình ảnh và phát hiện té ngã bằng **YOLOv8n P5Fall** (model tự huấn luyện). Backend dùng Flask, truyền hình ảnh bằng MJPEG, suy luận AI chạy trên **GPU NVIDIA (CUDA)**.
 
-> 📷 **Ảnh/GIF demo**: _(chèn ảnh chụp màn hình hoặc GIF vào đây, ví dụ `docs/demo.gif`)_
+>  **Ảnh/GIF demo**: _(chèn ảnh chụp màn hình hoặc GIF vào đây, ví dụ `docs/demo.gif`)_
 
 ## Tính năng
 
