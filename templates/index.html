@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FALLGUARD · Hệ thống AI Nhận diện Người Té Ngã</title>
+  <link rel="icon" href="/static/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/fonts/fonts.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body data-active-page="landing" data-theme="light">
+<a class="skip-link" href="#main">Đến nội dung chính</a>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8.5 5.5 10 6.5-10 6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5m0 3v1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5 14.3 9.7 21.5 12 14.3 14.3 12 21.5 9.7 14.3 2.5 12 9.7 9.7Z" fill="currentColor" stroke="none"/><path d="M19 3l.7 2L21.7 5.7l-2 .7L19 8.4l-.7-2-2-.7 2-.7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><circle cx="12" cy="15" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 4c2.5 3.5 3.5 7 3.5 10.5A3.5 3.5 0 0 1 12 18a3.5 3.5 0 0 1-3.5-3.5C8.5 11 9.5 7.5 12 4Z"/><path d="M15.5 14.5c2.5-1.5 4.8-1.5 6.5-.5-1 3.5-3.8 5.5-7.5 5.5m-5-5c-2.5-1.5-4.8-1.5-6.5-.5 1 3.5 3.8 5.5 7.5 5.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-user-heart" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6.5v6c0 5-3.5 7.8-8 9.5-4.5-1.7-8-4.5-8-9.5v-6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 6.5 5-2.5 5 2.5-1.5-6.5"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h2l1.5-3 3 6 1.5-3h2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<div class="site-wrapper" id="main">
+  <!-- ==================== GLOBAL TOP NAVIGATION BAR ==================== -->
+  <header class="luxe-topbar" id="topbar">
+    <a class="brand" href="#landing" data-goto="landing" aria-label="FallGuard AI, Trang chủ">
+      <span class="brand-wordmark">
+        <span class="brand-title">F A L L G U A R <span class="dotted-letter">D</span></span>
+        <small>AI FALL DETECTION &amp; SAFETY</small>
+      </span>
+    </a>
+
+    <nav class="luxe-nav" aria-label="Điều hướng các trang">
+      <a href="#landing" class="nav-link is-active" data-goto="landing">Trang chủ</a>
+      <a href="#monitor" class="nav-link" data-goto="monitor">Trạm giám sát</a>
+      <a href="#monitor" class="nav-link" data-goto="monitor" data-source-tab="ipwebcam">IP Webcam</a>
+      <a href="#events" class="nav-link" data-goto="events">Nhật ký &amp; Báo cáo</a>
+      <a href="#guide" class="nav-link" data-goto="guide">Công nghệ AI</a>
+      <a href="#guide" class="nav-link" data-goto="guide">Hướng dẫn</a>
+    </nav>
+
+    <div class="topbar-right-floating">
+      <button type="button" class="button-top-appointment sheen-btn" data-goto="monitor">
+        <span>Mở Trạm Giám Sát</span>
+        <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </button>
+      <button type="button" class="icon-circle-theme" id="themeToggleBtn" aria-label="Chuyển đổi giao diện Sáng / Đêm" title="Chuyển chế độ Sáng / Đêm">
+        <svg class="icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon-sun"><use href="#i-sun"/></svg>
+      </button>
+      <button type="button" class="icon-circle-menu" id="quickMenuBtn" aria-expanded="false" aria-controls="quickMenuPopover" aria-label="Mở bảng điều hướng nhanh" title="Bảng điều hướng nhanh">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+    </div>
+
+    <!-- Quick Navigation & Studio Command Popover -->
+    <div class="quick-menu-popover" id="quickMenuPopover" hidden aria-label="Điều hướng nhanh">
+      <div class="quick-menu-head">
+        <span class="quick-menu-kicker"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> ĐIỀU HƯỚNG NHANH</span>
+        <span class="quick-menu-ver">FALLGUARD V2.0</span>
+      </div>
+      <div class="quick-menu-links">
+        <button type="button" class="quick-menu-item" data-goto="landing">
+          <span class="qm-num">01</span>
+          <div><strong>Trang chủ giới thiệu</strong><small>Tổng quan &amp; Đặt ca giám sát</small></div>
+        </button>
+        <button type="button" class="quick-menu-item" data-goto="monitor">
+          <span class="qm-num">02</span>
+          <div><strong>Trạm giám sát thời gian thực</strong><small>Camera trực tiếp &amp; Phân tích video</small></div>
+        </button>
+        <button type="button" class="quick-menu-item" data-goto="monitor" data-source-tab="ipwebcam">
+          <span class="qm-num">03</span>
+          <div><strong>Kết nối IP Webcam Điện thoại</strong><small>Quay trực tiếp qua mạng Wi‑Fi</small></div>
+        </button>
+        <button type="button" class="quick-menu-item" data-goto="events">
+          <span class="qm-num">04</span>
+          <div><strong>Nhật ký cảnh báo &amp; Tải báo cáo</strong><small>Xuất video MP4, CSV &amp; ảnh chụp</small></div>
+        </button>
+        <button type="button" class="quick-menu-item" data-goto="guide">
+          <span class="qm-num">05</span>
+          <div><strong>YOLOv8n P5Fall &amp; Hướng dẫn</strong><small>Kiến trúc AI &amp; Cửa sổ trượt 5/8</small></div>
+        </button>
+      </div>
+      <div class="quick-menu-foot">
+        <button type="button" class="button button-luxe-primary sheen-btn full" id="quickMenuSampleBtn">
+          <span>Chạy thử ngay Video Mẫu</span>
+          <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================================
+       TRANG 1: LANDING PAGE (100% KHỚP BỐ CỤC ẢNH MẪU LUXE + HIỆU ỨNG NGHỆ THUẬT)
+       ======================================================================================== -->
+  <section class="page-view is-active" id="page-landing" data-page="landing" aria-label="Trang chủ giới thiệu hệ thống">
+    <svg class="botanical-watermark" viewBox="0 0 180 380" fill="none" aria-hidden="true">
+      <path d="M8 370C28 280 58 205 112 110" stroke="currentColor" stroke-width="1.15"/>
+      <path d="M48 228C18 208 4 172 18 136C46 158 60 192 48 228Z" stroke="currentColor" stroke-width="1.05"/>
+      <path d="M68 186C104 176 134 148 130 110C98 122 76 152 68 186Z" stroke="currentColor" stroke-width="1.05"/>
+      <path d="M88 148C62 124 54 88 72 56C94 80 102 114 88 148Z" stroke="currentColor" stroke-width="1.05"/>
+      <path d="M32 284C68 278 98 256 104 220C72 228 44 252 32 284Z" stroke="currentColor" stroke-width="1.05"/>
+    </svg>
+
+    <!-- Right-side Full-Bleed S-Curve Image & Floating "Book Your Slot" Calendar Card -->
+    <div class="right-arch-stage" id="heroStage">
+      <svg class="s-curve-mask" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="s-curve-fill" d="M0,0 L645,0 C595,68 495,98 355,116 C148,148 68,325 75,525 C82,715 215,875 385,1000 L0,1000 Z" fill="#f5f0eb"/>
+      </svg>
+
+      <div class="landing-arch-photo">
+        <img class="stage-backdrop-img" src="/static/img/fall-hero-scene.jpg" alt="Không gian giám sát và nhận diện người té ngã bằng AI">
+        <div class="ai-hud-overlay" aria-hidden="true">
+          <!-- Ceiling Sensor Radar Wave -->
+          <div class="ceiling-sensor-beacon">
+            <span></span><span></span>
+          </div>
+
+          <!-- Live AI Pose Telemetry Pill -->
+          <div class="ai-live-telemetry-pill">
+            <span class="ai-telemetry-dot"></span>
+            <span>YOLOv8n P5Fall · FALL DETECTION</span>
+          </div>
+
+          <!-- Posture Skeleton Glowing Keypoint Nodes & Laser Scan -->
+          <div class="ai-scan-zone">
+            <div class="ai-scan-line"></div>
+            <span class="pose-node n-head"></span>
+            <span class="pose-node n-shoulder-l"></span>
+            <span class="pose-node n-shoulder-r"></span>
+            <span class="pose-node n-hip"></span>
+            <span class="pose-node n-knee-l"></span>
+            <span class="pose-node n-knee-r"></span>
+          </div>
+
+          <!-- Ambient Golden Sunlight Motes -->
+          <div class="ambient-motes">
+            <span class="light-mote m1"></span>
+            <span class="light-mote m2"></span>
+            <span class="light-mote m3"></span>
+            <span class="light-mote m4"></span>
+            <span class="light-mote m5"></span>
+          </div>
+
+          <div class="ai-Neon-Wall-Sign">
+            <span>Safe step,</span>
+            <span>every moment</span>
+            <em>AI Fall Guard</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Bottom-Right Card ("Book Your Slot" + Calendar Grid 1:1 from Reference) -->
+      <div class="floating-slot-card">
+        <div class="floating-slot-badge" aria-hidden="true">
+          <svg><use href="#i-calendar"/></svg>
+        </div>
+
+        <div class="slot-card-columns">
+          <div class="slot-col-left">
+            <h3 class="slot-card-title">Lịch Giám Sát</h3>
+            <p class="slot-card-sub" id="slotCardSub">Vì sự an toàn của người thân xứng đáng được bảo vệ trọn vẹn.</p>
+            <button type="button" class="button slot-action-pill sheen-btn" data-goto="monitor">
+              <span>Chọn Nguồn &amp; Chạy</span>
+              <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+            </button>
+          </div>
+
+          <div class="slot-col-right">
+            <div class="slot-matrix-header">
+              <button type="button" class="matrix-nav-btn" id="calPrevBtn" aria-label="Tháng trước"><svg><use href="#i-chev-left"/></svg></button>
+              <strong id="calMonthLabel">Đang tải lịch…</strong>
+              <button type="button" class="matrix-nav-btn" id="calNextBtn" aria-label="Tháng sau"><svg><use href="#i-chev-right"/></svg></button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="calendar-days-grid" id="calendarDays" role="group" aria-label="Lịch giám sát"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left-side Editorial Hero Content -->
+    <div class="left-editorial-canvas">
+      <div class="left-hero-body">
+        <div class="hero-copy-block">
+          <p class="eyebrow reveal-step step-1"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> HỆ THỐNG AI NHẬN DIỆN NGƯỜI TÉ NGÃ</p>
+          <h1 class="reveal-step step-2">Phát hiện sớm,<br>bảo vệ <em class="shimmer-script">mỗi ngày.</em></h1>
+          <p class="hero-lead reveal-step step-3">Từ giám sát camera thời gian thực đến xác nhận đa khung hình thông minh, chúng tôi cảnh báo tức thì mọi dấu hiệu té ngã để bảo vệ người thân của bạn.</p>
+        </div>
+
+        <div class="hero-cta-row reveal-step step-4">
+          <button type="button" class="button button-luxe-primary sheen-btn" data-goto="monitor">
+            <span>Bắt đầu giám sát ngay</span>
+            <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+          </button>
+
+          <button type="button" class="sample-button" id="landingDemoBtn">
+            <span class="play-ring" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            <strong>Thử với video mẫu</strong>
+          </button>
+        </div>
+
+        <!-- 3-Column Rounded White Stats Card (1:1 with "500+ | 15+ | 8+" in Reference) -->
+        <div class="landing-stats-card reveal-step step-5" aria-label="Thông số nổi bật">
+          <div class="landing-stat-col">
+            <div class="stat-top-icon"><svg><use href="#i-sparkle"/></svg></div>
+            <strong id="statCounter1">24/7</strong>
+            <span>Giám sát thời gian thực</span>
+          </div>
+          <div class="landing-stat-col">
+            <div class="stat-top-icon"><svg><use href="#i-activity"/></svg></div>
+            <strong id="statCounter2">5 / 8</strong>
+            <span>Khung biểu quyết chuẩn</span>
+          </div>
+          <div class="landing-stat-col">
+            <div class="stat-top-icon"><svg><use href="#i-award"/></svg></div>
+            <strong id="statCounter3">100%</strong>
+            <span>Xử lý cục bộ an toàn</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Mauve Feature Ribbon (1:1 with Reference Bottom Bar) -->
+        <div class="bottom-mauve-ribbon reveal-step step-6" aria-label="Cam kết công nghệ">
+          <div class="ribbon-cell">
+            <span class="ribbon-icon-box"><svg><use href="#i-lotus"/></svg></span>
+            <div><span>YOLOv8n P5Fall</span><small>Nhận diện té ngã</small></div>
+          </div>
+          <div class="ribbon-cell">
+            <span class="ribbon-icon-box"><svg><use href="#i-clock"/></svg></span>
+            <div><span>Cảnh báo tại chỗ</span><small>Xác nhận đa khung</small></div>
+          </div>
+          <div class="ribbon-cell">
+            <span class="ribbon-icon-box"><svg><use href="#i-user-heart"/></svg></span>
+            <div><span>Đa nguồn phát</span><small>IP Webcam &amp; RTSP</small></div>
+          </div>
+          <div class="ribbon-cell">
+            <span class="ribbon-icon-box"><svg><use href="#i-shield"/></svg></span>
+            <div><span>Bảo mật tuyệt đối</span><small>Không dùng Cloud</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================================
+       TRANG 2: TRẠM GIÁM SÁT & ĐIỀU KHIỂN AI (FUNCTIONAL WORKSPACE PAGE)
+       ======================================================================================== -->
+  <section class="page-view functional-page" id="page-monitor" data-page="monitor" hidden aria-label="Trạm giám sát và nhận diện té ngã">
+    <div class="functional-container">
+      <div class="workspace-top-bar">
+        <div>
+          <p class="eyebrow"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> TRẠM GIÁM SÁT AI THỜI GIAN THỰC</p>
+          <h2 class="functional-title">Trung Tâm Nhận Diện <em class="shimmer-script">té ngã.</em></h2>
+        </div>
+        <div class="workspace-status-group">
+          <span class="system-status" id="systemStatus">
+            <span class="status-dot"></span>
+            <span id="systemText">Đang kết nối…</span>
+          </span>
+          <button type="button" class="button button-outline" data-goto="events">
+            <svg><use href="#i-alert"/></svg>
+            <span>Xem nhật ký &amp; Tải file</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="error-banner" id="errorBox" role="alert" hidden></div>
+
+      <!-- 4 Live Telemetry Instrument Cards with Visual Meters & 8-Frame LED Visualizer -->
+      <section class="metrics" aria-label="Thông số phiên nhận diện">
+        <div class="metric">
+          <div class="metric-head">
+            <div class="metric-top-icon"><svg><use href="#i-alert"/></svg></div>
+            <span class="metric-tag">SESSION EVENTS</span>
+          </div>
+          <div class="metric-value" id="eventCount">0</div>
+          <div class="metric-label">Đợt cảnh báo ngã</div>
+          <p class="metric-sub">Trong phiên hiện tại</p>
+        </div>
+
+        <div class="metric">
+          <div class="metric-head">
+            <div class="metric-top-icon"><svg><use href="#i-shield"/></svg></div>
+            <span class="metric-tag">PEAK CONFIDENCE</span>
+          </div>
+          <div class="metric-value"><span id="fallConfidence">—</span><small>%</small></div>
+          <div class="metric-label">Độ tin cậy ngã</div>
+          <div class="conf-meter-track" aria-hidden="true">
+            <div class="conf-meter-fill" id="confMeterFill"></div>
+          </div>
+          <p class="metric-sub">Điểm cao nhất khung</p>
+        </div>
+
+        <div class="metric">
+          <div class="metric-head">
+            <div class="metric-top-icon"><svg><use href="#i-grid"/></svg></div>
+            <span class="metric-tag">SLIDING WINDOW</span>
+          </div>
+          <div class="metric-value"><span id="votes">—</span><small>/ 8</small></div>
+          <div class="metric-label">Khung xác nhận</div>
+          <div class="vote-led-strip" id="voteLedStrip" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span class="is-threshold"></span><span></span><span></span><span></span>
+          </div>
+          <p class="metric-sub" id="voteHint">Cần 5 khung để cảnh báo</p>
+        </div>
+
+        <div class="metric">
+          <div class="metric-head">
+            <div class="metric-top-icon"><svg><use href="#i-pulse"/></svg></div>
+            <span class="metric-tag">INFERENCE ENGINE</span>
+          </div>
+          <div class="metric-value"><span id="fps">—</span><small>FPS</small></div>
+          <div class="metric-label">Tốc độ suy luận</div>
+          <p class="metric-sub" id="deviceLabel">Đang kiểm tra thiết bị</p>
+        </div>
+      </section>
+
+      <div class="monitor-studio-grid">
+        <!-- Left Sidebar: Source & AI Settings -->
+        <aside class="sidebar studio-control-card" id="studioSlotCard">
+          <div class="floating-slot-badge" aria-hidden="true">
+            <svg><use href="#i-camera"/></svg>
+          </div>
+          <div class="nav-current"><svg><use href="#i-grid"/></svg>Cấu hình phiên <span>STUDIO 01</span></div>
+          <div class="section-heading"><span>01</span> Nguồn hình ảnh</div>
+
+          <fieldset id="sourceControls">
+            <legend class="sr-only">Chọn và kết nối nguồn hình ảnh</legend>
+            <div class="source-tabs" role="tablist" aria-label="Loại nguồn">
+              <button type="button" id="tab-ipwebcam" role="tab" aria-selected="true" aria-controls="panel-ipwebcam" data-tab="ipwebcam">IP Webcam</button>
+              <button type="button" id="tab-video" role="tab" aria-selected="false" aria-controls="panel-video" data-tab="video" tabindex="-1">Video</button>
+              <button type="button" id="tab-rtsp" role="tab" aria-selected="false" aria-controls="panel-rtsp" data-tab="rtsp" tabindex="-1">RTSP</button>
+              <button type="button" id="tab-webcam" role="tab" aria-selected="false" aria-controls="panel-webcam" data-tab="webcam" tabindex="-1">Webcam</button>
+            </div>
+
+            <div id="panel-ipwebcam" role="tabpanel" aria-labelledby="tab-ipwebcam">
+              <label for="ipWebcamUrl">Địa chỉ IP Webcam trên điện thoại</label>
+              <input id="ipWebcamUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="http://192.168.1.10:8080" aria-describedby="ipWebcamHelp">
+              <p class="helper" id="ipWebcamHelp">Điện thoại và máy tính cùng Wi-Fi. Mở IP Webcam trên Android → <b>Start server</b> → nhập địa chỉ hiển thị. App tự thêm <b>/video</b>.</p>
+              <button type="button" class="button button-light sheen-btn full" id="connectIpWebcam">
+                <span>Kết nối điện thoại</span>
+                <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+              </button>
+            </div>
+
+            <div id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+              <div class="dropzone" id="dropzone">
+                <svg class="upload-icon"><use href="#i-upload"/></svg>
+                <strong>Thêm video của bạn</strong>
+                <p>Kéo thả video vào đây · MP4, AVI, MOV (tối đa 2 GB)</p>
+                <button type="button" class="button button-light" id="chooseFile">Chọn file video</button>
+                <input type="file" id="videoInput" accept=".mp4,.avi,.mov,.mkv,.wmv,.flv,.webm" class="sr-only" aria-label="Chọn file video">
+              </div>
+              <button type="button" class="sample-button studio-sample-btn" id="sampleBtn">
+                <span class="play-ring" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <strong>Thử với video mẫu (S_M_99.mp4)</strong>
+              </button>
+            </div>
+
+            <div id="panel-rtsp" role="tabpanel" aria-labelledby="tab-rtsp" hidden>
+              <label for="rtspUrl">Địa chỉ camera RTSP</label>
+              <input id="rtspUrl" type="password" autocomplete="off" spellcheck="false" placeholder="rtsp://user:pass@ip:554/stream">
+              <p class="helper">Camera trong mạng nội bộ. Mật khẩu không được lưu vào trình duyệt.</p>
+              <button type="button" class="button button-light sheen-btn full" id="connectRtsp">
+                <span>Kết nối camera</span>
+                <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+              </button>
+            </div>
+
+            <div id="panel-webcam" role="tabpanel" aria-labelledby="tab-webcam" hidden>
+              <label for="cameraIndex">Webcam trên máy chạy app</label>
+              <select id="cameraIndex">
+                <option value="0">Camera 0 (mặc định)</option>
+                <option value="1">Camera 1</option>
+                <option value="2">Camera 2</option>
+              </select>
+              <p class="helper">Đóng ứng dụng khác đang sử dụng camera trước khi kết nối.</p>
+              <button type="button" class="button button-light sheen-btn full" id="connectWebcam">
+                <span>Kết nối webcam</span>
+                <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+              </button>
+            </div>
+          </fieldset>
+
+          <progress id="uploadProgress" max="100" value="0" hidden aria-label="Tiến độ tải video"></progress>
+          <p id="sourceFeedback" class="source-feedback" role="status"></p>
+
+          <div class="section-heading"><span>02</span> Thiết lập phát hiện</div>
+          <fieldset id="settingsControls">
+            <legend class="sr-only">Thiết lập phát hiện té ngã</legend>
+            <label class="range-label" for="confidence">Ngưỡng tin cậy AI <output id="confidenceValue" for="confidence">20%</output></label>
+            <div class="preset-chips" aria-label="Chọn nhanh ngưỡng độ nhạy">
+              <button type="button" class="chip-num" data-conf="10">10</button>
+              <button type="button" class="chip-num" data-conf="15">15</button>
+              <button type="button" class="chip-num is-selected" data-conf="20">20</button>
+              <button type="button" class="chip-num" data-conf="25">25</button>
+              <button type="button" class="chip-num" data-conf="30">30</button>
+              <button type="button" class="chip-num" data-conf="40">40</button>
+              <button type="button" class="chip-num" data-conf="50">50</button>
+            </div>
+            <input type="range" id="confidence" min="5" max="95" step="5" value="20" aria-describedby="confidenceHelp">
+            <p class="helper" id="confidenceHelp">Ngưỡng thấp nhạy hơn, ngưỡng cao chặt chẽ hơn.</p>
+
+            <label for="minHits">Xác nhận qua nhiều khung hình</label>
+            <select id="minHits">
+              <option value="3">Nhanh · 3 / 8 khung</option>
+              <option value="5" selected>Cân bằng · 5 / 8 khung</option>
+              <option value="7">Chặt chẽ · 7 / 8 khung</option>
+            </select>
+          </fieldset>
+
+          <label class="sound-toggle">
+            <input type="checkbox" id="soundEnabled">
+            <span>Phát âm thanh khi có cảnh báo té ngã</span>
+          </label>
+
+          <button class="button button-start sheen-btn full" id="startBtn" disabled><span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><span class="start-label">Bắt đầu nhận diện</span></button>
+
+          <div class="sidebar-footer">
+            <span class="local-dot"></span> Xử lý cục bộ trên thiết bị
+            <small>Video không được gửi lên dịch vụ đám mây.</small>
+          </div>
+        </aside>
+
+        <!-- Right Main Viewport: Live Camera / Video Stream -->
+        <section class="viewer-card studio-viewer-card" aria-labelledby="viewerHeading">
+          <div class="card-header">
+            <h2 id="viewerHeading"><svg><use href="#i-camera"/></svg>Khung hình giám sát</h2>
+            <div class="viewer-meta-right">
+              <span class="source-tag" id="sourceTag">CHƯA CÓ NGUỒN</span>
+              <div class="video-time">
+                <span id="videoTime">00:00</span>
+                <span id="frameInfo">Chưa có dữ liệu</span>
+              </div>
+              <button type="button" class="button button-stop" id="stopBtn" hidden>
+                <span class="stop-square"></span>Dừng phiên
+              </button>
+            </div>
+          </div>
+
+          <div class="video-stage studio-video-stage" id="videoStage">
+            <!-- Precision Camera Viewfinder HUD Corners -->
+            <span class="stage-hud-corner tl" aria-hidden="true"></span>
+            <span class="stage-hud-corner tr" aria-hidden="true"></span>
+            <span class="stage-hud-corner bl" aria-hidden="true"></span>
+            <span class="stage-hud-corner br" aria-hidden="true"></span>
+
+            <div class="stage-empty" id="stageEmpty">
+              <img class="stage-backdrop-img" src="/static/img/fall-hero-scene.jpg" alt="Màn hình chờ trạm giám sát">
+              <div class="studio-empty-glass">
+                <div class="viewfinder-wrap">
+                  <span class="viewfinder-pulse" aria-hidden="true"></span>
+                  <div class="viewfinder"><svg><use href="#i-camera"/></svg></div>
+                </div>
+                <h3>Sẵn sàng kết nối nguồn hình ảnh</h3>
+                <p>Chọn nguồn phát bên dưới hoặc nạp nhanh video mẫu để thử nhận diện bằng YOLOv8n P5Fall.</p>
+                <div class="empty-quick-sources">
+                  <button type="button" class="quick-src-chip" data-quick-tab="ipwebcam">IP Webcam</button>
+                  <button type="button" class="quick-src-chip" data-quick-tab="video">Tải Video</button>
+                  <button type="button" class="quick-src-chip" data-quick-tab="webcam">Webcam máy</button>
+                </div>
+                <button type="button" class="button button-luxe-primary sheen-btn" id="stageQuickSampleBtn">
+                  <span>Nạp nhanh video mẫu</span>
+                  <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+                </button>
+              </div>
+            </div>
+            <img id="streamImg" src="/static/img/fall-hero-scene.jpg" alt="Khung hình từ nguồn đã chọn" hidden>
+            <span class="stage-label" id="stageLabel" hidden>XEM TRƯỚC</span>
+          </div>
+
+          <div class="signal" id="signal" role="status" aria-live="polite" aria-atomic="true">
+            <span class="signal-icon"><svg><use href="#i-pulse"/></svg></span>
+            <div class="signal-copy">
+              <strong id="signalTitle">Chưa bắt đầu nhận diện</strong>
+              <p id="signalDetail">Kết nối nguồn hình ảnh ở cột bên trái để bắt đầu.</p>
+            </div>
+            <div class="signal-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <progress class="processing-progress" id="processingProgress" value="0" max="100" hidden aria-label="Tiến độ xử lý video"></progress>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================================
+       TRANG 3: NHẬT KÝ CẢNH BÁO & XUẤT BÁO CÁO (EVENTS & DOWNLOADS PAGE)
+       ======================================================================================== -->
+  <section class="page-view functional-page" id="page-events" data-page="events" hidden aria-label="Nhật ký cảnh báo và tải kết quả">
+    <div class="functional-container">
+      <div class="workspace-top-bar">
+        <div>
+          <p class="eyebrow"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> LỊCH SỬ PHÁT HIỆN &amp; TRÍCH XUẤT BẰNG CHỨNG</p>
+          <h2 class="functional-title">Nhật Ký Cảnh Báo <em class="shimmer-script">&amp; Báo cáo.</em></h2>
+        </div>
+        <button type="button" class="button button-luxe-primary sheen-btn" data-goto="monitor">
+          <span>Quay lại Trạm Giám Sát</span>
+          <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+
+      <section class="downloads" id="downloads" hidden aria-label="Tải kết quả">
+        <div>
+          <strong id="downloadsTitle">Kết quả phiên nhận diện đã sẵn sàng</strong>
+          <p id="downloadsDetail">Tải xuống video MP4 có vẽ khung nhận diện FALL, bảng CSV sự kiện và CSV từng khung hình.</p>
+        </div>
+        <div class="download-actions">
+          <a class="button button-outline" id="dlVideo" download><svg><use href="#i-download"/></svg>Tải Video (result.mp4)</a>
+          <a class="button button-outline" id="dlEvents" download><svg><use href="#i-download"/></svg>CSV sự kiện (events.csv)</a>
+          <a class="button button-outline" id="dlFrames" download><svg><use href="#i-download"/></svg>CSV khung hình (frames.csv)</a>
+        </div>
+      </section>
+
+      <div class="events-page-grid">
+        <section class="events-card full-events-card" aria-labelledby="eventsHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="eventsHeading"><svg><use href="#i-alert"/></svg>Nhật ký đợt cảnh báo té ngã</h2>
+              <p class="events-caption">Các đợt nghi ngã đã vượt qua bước biểu quyết xác nhận đa khung hình.</p>
+            </div>
+            <span class="count-badge" id="eventBadge">0</span>
+          </div>
+
+          <div class="events-empty" id="eventsEmpty">
+            <div class="empty-radar-ring" aria-hidden="true">
+              <svg><use href="#i-alert"/></svg>
+            </div>
+            <strong>Chưa có cảnh báo nào được ghi nhận</strong>
+            <p>Khi phát hiện người té ngã tại Trạm Giám Sát, thời điểm xảy ra, độ tin cậy đỉnh và ảnh chụp xác nhận sẽ xuất hiện trên trục thời gian tại đây.</p>
+            <button type="button" class="button button-outline events-empty-cta" id="eventsDemoBtn">
+              <svg><use href="#i-play"/></svg>
+              <span>Chạy thử với Video Mẫu ngay</span>
+            </button>
+          </div>
+
+          <ol id="eventList" class="event-list timeline-event-list"></ol>
+          <div class="events-note">Hiển thị tối đa 100 đợt gần nhất · Bấm vào ảnh chụp để phóng to bằng chứng ngay trên màn hình.</div>
+        </section>
+
+        <aside class="report-guide-card">
+          <div class="report-emblem-frame">
+            <img src="/static/img/care-emblem.jpg" alt="Thiết bị cảm biến AI chăm sóc" class="report-emblem-img">
+            <span class="report-emblem-tag">LOCAL ARCHIVE · ZERO CLOUD</span>
+          </div>
+          <h3>Cấu trúc dữ liệu bàn giao</h3>
+          <ul class="report-spec-list">
+            <li>
+              <div class="spec-row-head"><strong>result.mp4</strong><span class="spec-ext">MP4 VIDEO</span></div>
+              <span>Video kết quả có vẽ bounding box FALL / NON-FALL và khung viền cảnh báo đỏ.</span>
+            </li>
+            <li>
+              <div class="spec-row-head"><strong>events.csv</strong><span class="spec-ext">EVENT LOG</span></div>
+              <span>Ghi lại ID đợt ngã, giây bắt đầu/kết thúc, độ tin cậy đỉnh, thời gian UTC và tên file ảnh chụp.</span>
+            </li>
+            <li>
+              <div class="spec-row-head"><strong>frames.csv</strong><span class="spec-ext">TELEMETRY</span></div>
+              <span>Chi tiết chỉ số từng khung hình, timestamp nguồn, điểm confidence và tốc độ FPS suy luận.</span>
+            </li>
+            <li>
+              <div class="spec-row-head"><strong>event_XXXX.jpg</strong><span class="spec-ext">SNAPSHOT</span></div>
+              <span>Ảnh chụp tự động ngay tại thời điểm đủ số phiếu xác nhận ngã.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================================
+       TRANG 4: CÔNG NGHỆ AI & HƯỚNG DẪN KẾT NỐI (TECHNOLOGY & GUIDE PAGE)
+       ======================================================================================== -->
+  <section class="page-view functional-page" id="page-guide" data-page="guide" hidden aria-label="YOLOv8n P5Fall và hướng dẫn sử dụng">
+    <div class="functional-container">
+      <div class="workspace-top-bar">
+        <div>
+          <p class="eyebrow"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> KIẾN TRÚC THUẬT TOÁN &amp; HƯỚNG DẪN VẬN HÀNH</p>
+          <h2 class="functional-title">YOLOv8n P5Fall <em class="shimmer-script">&amp; Hướng dẫn.</em></h2>
+        </div>
+        <button type="button" class="button button-luxe-primary sheen-btn" data-goto="monitor">
+          <span>Mở Trạm Giám Sát</span>
+          <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+
+      <div class="guide-cards-grid">
+        <article class="guide-card">
+          <div class="guide-card-top">
+            <span class="guide-step-num">01</span>
+            <span class="guide-chip">DETECTION MODEL</span>
+          </div>
+          <h3>YOLOv8n P5Fall</h3>
+          <p>Checkpoint <code>yolov8n_p5fall.pt</code> nhận diện té ngã với <code>imgsz=640</code>, ngưỡng lọc cơ sở <code>conf=0.05</code> và <code>iou=0.70</code>. Suy luận AI bắt buộc dùng GPU NVIDIA qua CUDA; app báo lỗi nếu GPU không khả dụng và không chuyển sang suy luận CPU.</p>
+          <div class="guide-meta-pills">
+            <span>imgsz = 640</span>
+            <span>conf = 0.05</span>
+            <span>iou = 0.70</span>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-card-top">
+            <span class="guide-step-num">02</span>
+            <span class="guide-chip">TEMPORAL FILTER</span>
+          </div>
+          <h3>Biểu quyết Cửa sổ trượt 5 / 8 Khung</h3>
+          <p>Thay vì báo động ngay khi chỉ có 1 khung hình nhiễu, thuật toán <code>FallSignal</code> theo dõi cửa sổ 8 khung liên tiếp và chỉ kích hoạt khi đạt đủ số phiếu xác nhận (mặc định 5/8 khung), kết hợp 1 giây tĩnh để gom đợt cảnh báo.</p>
+          <div class="guide-meta-pills">
+            <span>Window = 8 frames</span>
+            <span>Default = 5/8</span>
+            <span>Quiet = 1.0s</span>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div class="guide-card-top">
+            <span class="guide-step-num">03</span>
+            <span class="guide-chip">MOBILE STREAM</span>
+          </div>
+          <h3>Quay bằng điện thoại với IP Webcam</h3>
+          <p>Cài ứng dụng <b>IP Webcam</b> trên Android, kết nối cùng mạng Wi-Fi với máy tính, nhấn <b>Start server</b> ở cuối ứng dụng rồi nhập địa chỉ IPv4 hiển thị (ví dụ <code>http://192.168.1.10:8080</code>) vào tab IP Webcam.</p>
+          <div class="guide-meta-pills">
+            <span>HTTP MJPEG</span>
+            <span>Auto /video</span>
+            <span>LAN Wi‑Fi</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Architectural Pipeline & Quick Setup Strip -->
+      <div class="guide-architecture-banner">
+        <div class="arch-pipeline-col">
+          <span class="eyebrow"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> QUY TRÌNH XỬ LÝ THỜI GIAN THỰC</span>
+          <h3>Chuỗi suy luận &amp; xác thực 4 tầng</h3>
+          <div class="pipeline-steps">
+            <div class="pipe-node">
+              <div class="pipe-node-head"><span class="pipe-pulse-dot"></span><strong>1. Thu nhận khung hình</strong></div>
+              <span>Đọc luồng MJPEG / RTSP / Video và chuẩn hóa khung hình theo thời gian thực.</span>
+            </div>
+            <div class="pipe-node">
+              <div class="pipe-node-head"><span class="pipe-pulse-dot"></span><strong>2. Nhận diện bằng YOLOv8n P5Fall</strong></div>
+              <span>Phân tích khung người, chấm điểm độ tin cậy <code>FALL</code> vs <code>NON-FALL</code>.</span>
+            </div>
+            <div class="pipe-node">
+              <div class="pipe-node-head"><span class="pipe-pulse-dot"></span><strong>3. Biểu quyết đa khung (FallSignal)</strong></div>
+              <span>Đếm số khung vượt ngưỡng trong cửa sổ 8 khung để triệt tiêu báo động giả.</span>
+            </div>
+            <div class="pipe-node">
+              <div class="pipe-node-head"><span class="pipe-pulse-dot"></span><strong>4. Phát cảnh báo &amp; Lưu bằng chứng</strong></div>
+              <span>Kích hoạt âm báo, chụp ảnh xác nhận <code>JPG</code> và xuất <code>result.mp4</code> + <code>CSV</code>.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-checklist-col">
+          <h3>Checklist kết nối nhanh Camera Điện Thoại</h3>
+          <ul class="arch-checklist">
+            <li><span class="check-badge"><svg><use href="#i-check"/></svg></span><div><strong>Kết nối chung mạng Wi‑Fi</strong><span>Đảm bảo điện thoại Android và máy tính chạy ứng dụng nằm trong cùng một mạng nội bộ.</span></div></li>
+            <li><span class="check-badge"><svg><use href="#i-check"/></svg></span><div><strong>Khởi động IP Webcam Server</strong><span>Mở ứng dụng IP Webcam, cuộn xuống cuối và chọn <b>Start server</b>.</span></div></li>
+            <li><span class="check-badge"><svg><use href="#i-check"/></svg></span><div><strong>Nhập địa chỉ IPv4 vào Trạm Giám Sát</strong><span>Nhập <code>http://192.168.x.x:8080</code>, hệ thống tự động chuẩn hóa đường dẫn luồng hình ảnh.</span></div></li>
+          </ul>
+          <button type="button" class="button button-luxe-primary sheen-btn full" data-goto="monitor" data-source-tab="ipwebcam">
+            <span>Kết nối IP Webcam ngay</span>
+            <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="main-footer">
+        <p><svg><use href="#i-alert"/></svg>Cảnh báo AI là công cụ hỗ trợ quan sát, cần con người kiểm tra; kết quả phụ thuộc góc camera, ánh sáng và che khuất.</p>
+        <span>FALLGUARD <b>LOCAL / V2.0</b></span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== GLASS LIGHTBOX MODAL FOR EVENT SNAPSHOTS ==================== -->
+  <dialog class="lightbox-backdrop" id="snapshotLightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-header">
+        <div>
+          <span class="eyebrow"><svg class="sparkle-icon"><use href="#i-sparkle"/></svg> BẰNG CHỨNG XÁC NHẬN TÉ NGÃ</span>
+          <h3 id="lightboxTitle">Ảnh chụp sự kiện</h3>
+        </div>
+        <button type="button" class="icon-circle-menu" id="lightboxCloseBtn" aria-label="Đóng hộp thoại" autofocus>
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="/static/img/fall-hero-scene.jpg" alt="Ảnh chụp bằng chứng té ngã">
+      </div>
+      <div class="lightbox-footer">
+        <span id="lightboxMeta">Độ tin cậy đỉnh · Thời gian ghi nhận</span>
+        <a class="button button-luxe-primary sheen-btn" id="lightboxOpenLink" href="/static/img/fall-hero-scene.jpg" target="_blank" rel="noopener">
+          <span>Mở ảnh gốc</span>
+          <span class="pill-arrow-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</div>
+</body>
+</html>

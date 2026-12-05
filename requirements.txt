@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
+flask>=3.1,<4
+opencv-python>=4.9,<6
+numpy>=1.26,<3
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+ultralytics==8.4.208

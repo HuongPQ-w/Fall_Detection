@@ -1,0 +1,59 @@
+{
+  "python": "3.13.0",
+  "device": "CUDA · NVIDIA GeForce RTX 4060 Laptop GPU",
+  "opencv_runtime": "5.0.0",
+  "environment_isolated": true,
+  "packages": {
+    "ultralytics": "8.4.208",
+    "torch": "2.14.1+cu130",
+    "opencv-python": "5.0.0.93",
+    "flask": "3.1.3",
+    "numpy": "2.5.4"
+  },
+  "model": "yolov8n_p5fall.pt",
+  "model_sha256": "ce8b77dcd977199fedd4b9f47a5716ad2ea4af6073c4d2f44a717e2351b1928b",
+  "sample": "S_M_99.mp4",
+  "processed_frames": 72,
+  "written_frames": 72,
+  "recorded_frames": 72,
+  "alert_frames": 26,
+  "events": 1,
+  "first_alert_seconds": 1.917,
+  "peak_fall_confidence": 0.8115,
+  "wall_seconds": 5.85,
+  "accuracy_evaluated": false,
+  "settings": {
+    "confidence": 0.2,
+    "min_hits": 5,
+    "window": 8
+  },
+  "original_model_name": "best_seed0.pt",
+  "checkpoint_version": "8.4.138",
+  "architecture": "yolov8n-hybrid-onlyP5-baseline-dropblock.yaml",
+  "unit_integration_tests_passed": 36,
+  "javascript_tests_passed": 26,
+  "dependency_check": "No broken requirements found.",
+  "cuda_tested": true,
+  "physical_camera_tested": false,
+  "server_port": 5002,
+  "legacy_listener_closed": true,
+  "port_environment_override": false,
+  "output_max_side": 1280,
+  "event_snapshot_original_resolution": true,
+  "browser_validation": {
+    "server_port": 5002,
+    "video_filechooser_upload": true,
+    "processed_frames": 72,
+    "video_and_csv_download_hash_match": true,
+    "reload_restores_session": true,
+    "restored_confidence_chip": 50,
+    "restored_source_tab": "video",
+    "logo_single_line_widths": [
+      1242,
+      390,
+      320
+    ],
+    "no_horizontal_overflow_at_width": 320,
+    "console_errors": 0
+  }
+}
